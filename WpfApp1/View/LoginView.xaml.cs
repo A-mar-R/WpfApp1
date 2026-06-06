@@ -1,0 +1,74 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace WpfApp1.View
+{
+    /// <summary>
+    /// Interaction logic for LoginView.xaml
+    /// </summary>
+    public partial class LoginView : Window
+    {
+        public LoginView()
+        {
+            InitializeComponent();
+        }
+
+        private void Window_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if(e.LeftButton == MouseButtonState.Pressed)
+           DragMove();
+        }
+
+        private void btnMinimize_Click(object sender, RoutedEventArgs e)
+        {
+            WindowState = WindowState.Minimized;
+        }
+        private void btnClose_Click (object sender, RoutedEventArgs e)
+        {
+          Application.Current.Shutdown();
+        }
+        private void Signup_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Open Sign Up Window");
+        }
+
+       
+        private void btnLogin_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtUsername.Text))
+            {
+                MessageBox.Show("Please enter username.",
+                                "Validation",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Warning);
+
+                txtUsername.Focus();
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(txtPassword.Password))
+            {
+                MessageBox.Show("Please enter password.",
+                                "Validation",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Warning);
+
+                txtPassword.Focus();
+                return;
+            }
+
+            MessageBox.Show("Login Successful!");
+        }
+    }
+}
